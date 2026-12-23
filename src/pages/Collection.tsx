@@ -49,8 +49,8 @@ function Hero({ c }: { c: C }) {
   return (
     <section ref={ref} className="relative h-[100svh] overflow-hidden">
       <div data-hero-inner className="absolute inset-0">
-        <DepthImage src={c.cover} alt={`${c.title} — cover look`} className="w-full h-full" dim={0.75} immediate eager />
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink via-ink/10 to-ink/30" />
+        <DepthImage src={c.cover} alt={`${c.title} — cover look`} className="w-full h-full" dim={0.95} immediate eager />
+        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink via-ink/25 to-ink/20" />
       </div>
       <div className="relative h-full gutter pt-28 pb-10 flex flex-col justify-between pointer-events-none [&_a]:pointer-events-auto">
         <div className="flex justify-between eyebrow text-bone/70">

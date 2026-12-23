@@ -36,17 +36,17 @@ export function Digital() {
       </section>
 
       {/* Flats on a light "paper" band, as they'd appear in a tech pack */}
-      <section className="bg-paper text-ink gutter py-24 md:py-36">
+      <section className="bg-paper text-bone gutter py-24 md:py-36">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <SplitReveal as="h2" text={["Flats, specs", "& boards."]} lineClass={(i) => (i ? "italic" : "")} className="display text-[clamp(2.5rem,6vw,6rem)]" />
-          <p className="max-w-sm text-ink/70">Technical flats and pattern layouts drawn for production, plus the boards used to present each collection.</p>
+          <p className="max-w-sm text-bone/70">Technical flats and pattern layouts drawn for production, plus the boards used to present each collection.</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
           {digital.flats.map((f, i) => (
             <button key={f.title} onClick={() => setOpen(i)} data-cursor="Open" className="group text-left">
-              <RevealImage src={f.src} alt={f.title} className="aspect-square rounded-[4px] ring-1 ring-ink/10" delay={i * 0.08} />
+              <RevealImage src={f.src} alt={f.title} className="aspect-square rounded-[4px] ring-1 ring-bone/10" delay={i * 0.08} />
               <p className="mt-3 text-sm">{f.title}</p>
-              <p className="eyebrow text-ink/50 mt-1">{f.meta}</p>
+              <p className="eyebrow text-bone/50 mt-1">{f.meta}</p>
             </button>
           ))}
         </div>

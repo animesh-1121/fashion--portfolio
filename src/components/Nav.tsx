@@ -81,7 +81,7 @@ export function Nav() {
     <>
       <header ref={header} className="fixed top-0 inset-x-0 z-[70] gutter py-5">
         <nav className="flex items-center justify-between gap-6" aria-label="Main">
-          <TLink to="/" className="text-[1.35rem] font-[family-name:var(--font-display)] tracking-[-0.04em] leading-none mix-blend-difference text-white" aria-label={`${site.name} — home`}>
+          <TLink to="/" className="text-[1.35rem] font-[family-name:var(--font-display)] tracking-[-0.04em] leading-none text-bone" aria-label={`${site.name} — home`}>
             nishita <span className="font-serif italic">bajirao</span>
           </TLink>
 

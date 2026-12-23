@@ -79,7 +79,7 @@ export function Preloader() {
           <div
             data-seam
             className="absolute inset-0 origin-left"
-            style={{ backgroundImage: "repeating-linear-gradient(90deg, #f3eee5 0 8px, transparent 8px 14px)" }}
+            style={{ backgroundImage: "repeating-linear-gradient(90deg, #2b2119 0 8px, transparent 8px 14px)" }}
           />
         </div>
       </div>

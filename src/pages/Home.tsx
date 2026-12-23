@@ -47,9 +47,9 @@ function Hero() {
   return (
     <section ref={ref} className="relative h-[100svh] min-h-[620px] overflow-hidden">
       <div data-hero-media className="absolute inset-0 will-change-transform">
-        <DepthImage src={site.portrait} alt={`Portrait of ${site.name}`} className="w-full h-full" dim={0.72} immediate delay={0.1} eager />
+        <DepthImage src={site.portrait} alt={`Portrait of ${site.name}`} className="w-full h-full" dim={0.95} immediate delay={0.1} eager />
       </div>
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink via-ink/45 to-ink/50" />
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink via-ink/55 to-ink/10" />
       <div data-hero-shade className="absolute inset-0 pointer-events-none bg-ink opacity-0" />
 
       <div data-hero-copy className="relative h-full gutter pt-28 pb-10 flex flex-col justify-end pointer-events-none">
@@ -107,12 +107,12 @@ function Disciplines() {
           <FadeUp key={d.to} delay={i * 0.08} className="h-full">
             <Tilt className="h-full">
               <TLink to={d.to} data-cursor="Open" className="group relative block overflow-hidden rounded-[4px] aspect-[3/4]">
-                <img src={d.cover} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover brightness-[0.5] transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-110" />
-                <div className="relative h-full flex flex-col justify-between p-6" style={{ transform: "translateZ(40px)" }}>
+                <img src={d.cover} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover brightness-[0.6] transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-110" />
+                <div className="relative h-full flex flex-col justify-between p-6 text-paper" style={{ transform: "translateZ(40px)" }}>
                   <span className="glass rounded-full w-fit px-3 py-1.5 eyebrow">{d.n}</span>
                   <div>
                     <h3 className="display text-[2.1rem] mb-3">{d.title}</h3>
-                    <p className="text-bone/75 text-sm leading-relaxed">{d.text}</p>
+                    <p className="text-paper/85 text-sm leading-relaxed">{d.text}</p>
                   </div>
                 </div>
               </TLink>

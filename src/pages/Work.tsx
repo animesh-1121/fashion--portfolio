@@ -48,12 +48,12 @@ export function Work() {
           {disciplines.map((d) => (
             <Tilt key={d.to} className="h-full">
               <TLink to={d.to} data-cursor="Open" className="group relative block h-full overflow-hidden rounded-[4px] aspect-[3/4]">
-                <img src={d.cover} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover brightness-[0.55] transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-110" />
-                <div className="relative h-full flex flex-col justify-between p-6" style={{ transform: "translateZ(40px)" }}>
+                <img src={d.cover} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover brightness-[0.6] transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-110" />
+                <div className="relative h-full flex flex-col justify-between p-6 text-paper" style={{ transform: "translateZ(40px)" }}>
                   <span className="glass rounded-full w-fit px-3 py-1.5 eyebrow">{d.n}</span>
                   <div>
                     <h3 className="display text-4xl mb-3">{d.title}</h3>
-                    <p className="text-bone/75 text-sm leading-relaxed">{d.text}</p>
+                    <p className="text-paper/85 text-sm leading-relaxed">{d.text}</p>
                   </div>
                 </div>
               </TLink>

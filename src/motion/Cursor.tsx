@@ -44,7 +44,7 @@ export function Cursor() {
       if (next !== currentRef.current) {
         currentRef.current = next;
         setLabel(next);
-        gsap.to(r, { width: next ? 96 : 36, height: next ? 96 : 36, backgroundColor: next ? "#b4532a" : "rgba(0,0,0,0)", borderColor: next ? "#b4532a" : "#8a7f72", duration: 0.5, ease: "expo.out" });
+        gsap.to(r, { width: next ? 96 : 36, height: next ? 96 : 36, backgroundColor: next ? "#9a5a34" : "rgba(0,0,0,0)", borderColor: next ? "#9a5a34" : "#8d7b67", duration: 0.5, ease: "expo.out" });
         gsap.to(d, { scale: next ? 0 : 1, duration: 0.3 });
       }
       if (!next && link !== hoverLink) {
@@ -75,7 +75,7 @@ export function Cursor() {
     if (!enabled) return;
     currentRef.current = "";
     setLabel("");
-    gsap.to(ring.current, { width: 36, height: 36, backgroundColor: "rgba(0,0,0,0)", borderColor: "#8a7f72", duration: 0.3 });
+    gsap.to(ring.current, { width: 36, height: 36, backgroundColor: "rgba(0,0,0,0)", borderColor: "#8d7b67", duration: 0.3 });
     gsap.to(dot.current, { scale: 1, duration: 0.3 });
   }, [pathname, enabled]);
 
@@ -88,7 +88,7 @@ export function Cursor() {
         className="fixed top-0 left-0 z-[95] pointer-events-none rounded-full border border-stone flex items-center justify-center"
         style={{ width: 36, height: 36 }}
       >
-        <span className="eyebrow text-[10px] text-bone">{label}</span>
+        <span className="eyebrow text-[10px] text-paper">{label}</span>
       </div>
       <div ref={dot} aria-hidden className="fixed top-0 left-0 z-[96] pointer-events-none w-1.5 h-1.5 rounded-full bg-white mix-blend-difference" />
     </>
