@@ -1,6 +1,8 @@
 import { FadeUp, RevealImage, SplitReveal } from "../motion/Reveal";
 import { about, site } from "../data/content";
 import { usePageTitle } from "../components/usePageTitle";
+import { PracticeCards } from "../components/PracticeCards";
+import { TLink } from "../motion/Transition";
 
 export function About() {
   usePageTitle("About");
@@ -70,6 +72,17 @@ export function About() {
               </FadeUp>
             ))}
           </div>
+        </div>
+
+        <div className="border-t hairline pt-8 mt-16">
+          <div className="flex items-end justify-between gap-6 mb-8">
+            <div>
+              <p className="eyebrow text-stone mb-3">Beyond the collections</p>
+              <h2 className="display text-[clamp(2rem,4vw,3.5rem)]">Craft & practice</h2>
+            </div>
+            <TLink to="/work" className="eyebrow ulink shrink-0">All work →</TLink>
+          </div>
+          <PracticeCards />
         </div>
       </section>
     </>
