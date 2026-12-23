@@ -47,7 +47,7 @@ function Hero() {
     gsap.set(meta, { opacity: 0, y: 14 });
     return whenRevealed(() => gsap.to(meta, { opacity: 1, y: 0, duration: 1.1, stagger: 0.07, delay: 0.5 }));
   });
-  const [a, b] = [collections[0], collections[1]];
+  const side = ["/illustration", "/digital"].map((to) => disciplines.find((d) => d.to === to)!);
 
   return (
     <section ref={ref} className="gutter pt-28 md:pt-36 pb-20 md:pb-28">
@@ -77,12 +77,28 @@ function Hero() {
           immediate
           eager
         />
-        <TLink to={`/collections/${a.slug}`} data-cursor="View" className="group md:col-span-3 block">
-          <RevealImage src={a.cover} alt={a.title} immediate eager delay={0.15} className="aspect-[3/4] md:aspect-auto md:h-[68vh]" imgClassName="transition-transform duration-[1.4s] group-hover:scale-105" />
-        </TLink>
-        <TLink to={`/collections/${b.slug}`} data-cursor="View" className="group md:col-span-3 block">
-          <RevealImage src={b.cover} alt={b.title} immediate eager delay={0.3} className="aspect-[3/4] md:aspect-auto md:h-[68vh]" imgClassName="transition-transform duration-[1.4s] group-hover:scale-105" />
-        </TLink>
+        {side.map((d, i) => (
+          <TLink key={d.to} to={d.to} className="group relative md:col-span-3 block overflow-hidden">
+            <RevealImage
+              src={d.cover}
+              alt={d.title}
+              immediate
+              eager
+              delay={0.15 + i * 0.15}
+              className="aspect-[3/4] md:aspect-auto md:h-[68vh]"
+              imgClassName="transition-transform duration-[1.4s] group-hover:scale-105"
+            >
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 pointer-events-none" />
+              <div className="absolute inset-x-0 bottom-0 p-4 md:p-5 text-white flex items-end justify-between gap-3">
+                <div>
+                  <p className="eyebrow text-white/70 mb-1">{d.n}</p>
+                  <p className="text-xl md:text-2xl tracking-[-0.02em]">{d.title}</p>
+                </div>
+                <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">→</span>
+              </div>
+            </RevealImage>
+          </TLink>
+        ))}
       </div>
       <div data-meta className="mt-4 flex justify-between eyebrow text-stone">
         <span>B.Des Fashion Design · Pearl Academy · 2028</span>
