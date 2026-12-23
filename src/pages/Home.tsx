@@ -5,7 +5,7 @@ import { RevealImage, SplitReveal } from "../motion/Reveal";
 import { DepthImage } from "../motion/DepthImage";
 import { Tilt } from "../components/Tilt";
 import { TLink } from "../motion/Transition";
-import { collections, disciplines, site } from "../data/content";
+import { collections, digital, disciplines, illustrations, site } from "../data/content";
 import { usePageTitle } from "../components/usePageTitle";
 
 export function Home() {
@@ -14,7 +14,7 @@ export function Home() {
     <>
       <Hero />
       <SelectedWork />
-      <LooksRail />
+      <StudioRail />
       <ExpandingFeature />
       <Practice />
     </>
@@ -131,10 +131,14 @@ function SelectedWork() {
   );
 }
 
-/* ── 3. Looks rail: every look, scrolling sideways ──────── */
+/* ── 3. From the studio: sketches, toiles, samples, flats ─ */
 
-function LooksRail() {
-  const looks = collections.flatMap((c) => c.looks.map((l) => ({ ...l, slug: c.slug, collection: c.title })));
+function StudioRail() {
+  const items = [
+    ...collections.flatMap((c) => c.process.map((p) => ({ src: p.src, caption: p.caption, source: c.title, to: `/collections/${c.slug}` }))),
+    ...illustrations.slice(0, 4).map((it) => ({ src: it.src, caption: it.title, source: "Illustration", to: "/illustration" })),
+    ...digital.flats.map((f) => ({ src: f.src, caption: f.title, source: "Technical flats", to: "/digital" })),
+  ];
   const ref = useGsap<HTMLElement>(({ reduced, root }) => {
     if (reduced) return;
     const mm = gsap.matchMedia();
@@ -152,22 +156,22 @@ function LooksRail() {
 
   return (
     <section ref={ref} className="bg-ink-soft py-16 md:py-0 md:h-[100svh] md:flex md:flex-col md:justify-center overflow-hidden">
-      <div className="gutter mb-8 md:mb-10 flex items-end justify-between">
+      <div className="gutter mb-8 md:mb-10 flex items-end justify-between gap-6">
         <div>
-          <p className="eyebrow text-stone mb-3">{looks.length} looks · {collections.length} collections</p>
-          <h2 className="display text-[clamp(2rem,4vw,3.5rem)]">The looks</h2>
+          <p className="eyebrow text-stone mb-3">Sketches · toiles · samples · flats</p>
+          <h2 className="display text-[clamp(2rem,4vw,3.5rem)]">From the studio</h2>
         </div>
-        <TLink to="/collections" className="eyebrow ulink">All collections →</TLink>
+        <TLink to="/process" className="eyebrow ulink shrink-0">How I work →</TLink>
       </div>
       <div className="overflow-x-auto md:overflow-visible [scrollbar-width:none]">
         <div data-track className="flex gap-4 gutter w-max snap-x snap-mandatory md:snap-none">
-          {looks.map((l, i) => (
-            <TLink key={i} to={`/collections/${l.slug}`} data-cursor="Look" className="group snap-start shrink-0 w-[62vw] md:w-[22vw]">
-              <div className="aspect-[3/4] overflow-hidden bg-ink">
-                <img src={l.src} alt={l.caption} loading="lazy" className="w-full h-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
+          {items.map((it, i) => (
+            <TLink key={i} to={it.to} className="group snap-start shrink-0 w-[58vw] md:w-[19vw]">
+              <div className="aspect-square overflow-hidden bg-ink">
+                <img src={it.src} alt={it.caption} loading="lazy" className="w-full h-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
               </div>
-              <p className="mt-3 text-sm truncate">{l.caption}</p>
-              <p className="eyebrow text-stone mt-1">{l.collection}</p>
+              <p className="mt-3 text-sm truncate">{it.caption}</p>
+              <p className="eyebrow text-stone mt-1">{it.source}</p>
             </TLink>
           ))}
         </div>
