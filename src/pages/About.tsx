@@ -1,88 +1,76 @@
-import { gsap } from "../motion/gsap";
-import { useGsap } from "../motion/useGsap";
-import { FadeUp, RevealImage, Rule, SplitReveal } from "../motion/Reveal";
-import { about, selectedPress, site } from "../data/content";
+import { FadeUp, RevealImage, SplitReveal } from "../motion/Reveal";
+import { about, site } from "../data/content";
 import { usePageTitle } from "../components/usePageTitle";
 
 export function About() {
   usePageTitle("About");
 
-  // The portrait counter-scrolls slightly against the bio for depth.
-  const ref = useGsap<HTMLElement>(({ reduced, root }) => {
-    if (reduced) return;
-    gsap.matchMedia().add("(min-width: 768px)", () => {
-      gsap.to(root.querySelector("[data-portrait]"), {
-        yPercent: -12, ease: "none",
-        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-      });
-    });
-  });
-
   return (
     <>
-      <section ref={ref} className="gutter pt-36 md:pt-44 pb-24 md:pb-36 grid md:grid-cols-12 gap-10 md:gap-6">
-        <div className="md:col-span-7 flex flex-col justify-between gap-16">
-          <div>
-            <p className="eyebrow text-stone mb-6">B.Des Fashion Design · Pearl Academy</p>
-            <SplitReveal
-              as="h1"
-              text={["About"]}
-              lineClass={(i) => (i === 1 ? "italic pl-[6vw]" : "")}
-              immediate
-              className="display text-[clamp(3rem,8vw,8.5rem)]"
-            />
-          </div>
-          <SplitReveal as="p" text={about.intro} immediate delay={0.4} stagger={0.015} className="display text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] tracking-[-0.015em] max-w-[30ch]" />
-        </div>
-        <div className="md:col-span-4 md:col-start-9">
-          <div data-portrait>
-            <RevealImage src={about.portrait} alt={`Portrait of ${site.name}`} className="aspect-[3/4]" immediate delay={0.3} eager />
-          </div>
-          <FadeUp className="mt-8 flex flex-col gap-5 text-bone/80 leading-relaxed">
+      <section className="gutter pt-32 md:pt-40 pb-20 md:pb-28 grid md:grid-cols-12 gap-10 md:gap-8 items-start">
+        <div className="md:col-span-7">
+          <p className="eyebrow text-stone mb-5">B.Des Fashion Design · Pearl Academy</p>
+          <SplitReveal as="h1" text={["About"]} immediate className="display text-[clamp(3rem,7vw,7rem)]" />
+          <SplitReveal
+            as="p"
+            text={about.intro}
+            immediate
+            delay={0.3}
+            stagger={0.015}
+            className="mt-8 text-[clamp(1.35rem,2.2vw,2rem)] leading-[1.25] tracking-[-0.02em] max-w-[32ch]"
+          />
+          <FadeUp className="mt-10 grid sm:grid-cols-2 gap-6 text-bone/75 leading-relaxed max-w-2xl">
             {about.bio.map((p, i) => <p data-fade key={i}>{p}</p>)}
-            <a data-fade href={`mailto:${site.email}`} className="eyebrow ulink w-fit text-bone mt-2">Download CV on request →</a>
+          </FadeUp>
+          <FadeUp className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t hairline pt-6 max-w-2xl">
+            <div data-fade>
+              <p className="eyebrow text-stone mb-2">Based in</p>
+              <p>{site.location}</p>
+            </div>
+            <div data-fade>
+              <p className="eyebrow text-stone mb-2">Focus</p>
+              <p>{site.discipline}</p>
+            </div>
+            <div data-fade>
+              <p className="eyebrow text-stone mb-2">CV</p>
+              <a href={`mailto:${site.email}?subject=CV%20request`} className="ulink">On request →</a>
+            </div>
           </FadeUp>
         </div>
+        <div className="md:col-span-5">
+          <RevealImage src={about.portrait} alt={`Portrait of ${site.name}`} className="aspect-[4/5] bg-ink-soft" immediate delay={0.2} eager />
+        </div>
       </section>
 
-      <section className="gutter pb-28 md:pb-40 grid md:grid-cols-12 gap-10">
-        <p className="md:col-span-3 eyebrow text-stone">Education</p>
-        <ul className="md:col-span-9">
-          {about.cv.map((row) => (
-            <li key={row.title}>
-              <Rule />
-              <FadeUp className="grid grid-cols-12 gap-4 py-6 md:py-8 items-baseline">
-                <span data-fade className="col-span-12 md:col-span-3 eyebrow text-stone tabular-nums">{row.year}</span>
-                <span data-fade className="col-span-12 md:col-span-6 display text-2xl md:text-4xl">{row.title}</span>
-                <span data-fade className="col-span-12 md:col-span-3 text-bone/70 md:text-right">{row.place}</span>
+      <section className="gutter pb-24 md:pb-32">
+        <div className="grid md:grid-cols-12 gap-6 md:gap-8 border-t hairline pt-8">
+          <p className="md:col-span-3 eyebrow text-stone">Education</p>
+          <ul className="md:col-span-9">
+            {about.cv.map((row) => (
+              <li key={row.title} className="grid grid-cols-12 gap-4 items-baseline">
+                <span className="col-span-12 md:col-span-6 text-2xl md:text-3xl tracking-[-0.02em]">{row.title}</span>
+                <span className="col-span-6 md:col-span-3 text-bone/70">{row.place}</span>
+                <span className="col-span-6 md:col-span-3 eyebrow text-stone md:text-right">{row.year}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="grid md:grid-cols-12 gap-6 md:gap-8 border-t hairline pt-8 mt-16">
+          <p className="md:col-span-3 eyebrow text-stone">Skills</p>
+          <div className="md:col-span-9 grid sm:grid-cols-3 gap-10">
+            {Object.entries(about.skills).map(([group, items]) => (
+              <FadeUp key={group}>
+                <p data-fade className="text-sm text-stone mb-4">{group}</p>
+                <ul className="flex flex-col gap-2">
+                  {items.map((s) => (
+                    <li data-fade key={s} className="text-lg">{s}</li>
+                  ))}
+                </ul>
               </FadeUp>
-            </li>
-          ))}
-          <li><Rule /></li>
-        </ul>
-      </section>
-
-      <section className="bg-bone text-ink gutter py-28 md:py-40">
-        <div className="grid md:grid-cols-12 gap-10 mb-16">
-          <p className="md:col-span-3 eyebrow text-stone">Capabilities</p>
-          <SplitReveal as="h2" text={["Skills"]} className="md:col-span-9 display text-[clamp(2.5rem,6vw,6rem)]" />
+            ))}
+          </div>
         </div>
-        <div className="grid md:grid-cols-12 gap-12">
-          {Object.entries(about.skills).map(([group, items], gi) => (
-            <FadeUp key={group} className={`md:col-span-3 ${gi === 0 ? "md:col-start-4" : ""}`} delay={gi * 0.1}>
-              <p data-fade className="eyebrow text-stone mb-6">{group}</p>
-              <ul className="flex flex-col gap-3">
-                {items.map((s) => (
-                  <li data-fade key={s} className="display text-2xl">{s}</li>
-                ))}
-              </ul>
-            </FadeUp>
-          ))}
-        </div>
-        <FadeUp className="mt-24 pt-10 border-t border-ink/15 flex flex-wrap gap-x-10 gap-y-3 eyebrow text-ink/70">
-          <span data-fade className="text-stone">Recognition</span>
-          {selectedPress.map((p) => <span data-fade key={p}>{p}</span>)}
-        </FadeUp>
       </section>
     </>
   );
