@@ -46,7 +46,7 @@ export function About() {
       </section>
 
       <section className="gutter pb-28 md:pb-40 grid md:grid-cols-12 gap-10">
-        <p className="md:col-span-3 eyebrow text-stone">(Education & experience)</p>
+        <p className="md:col-span-3 eyebrow text-stone">(Education)</p>
         <ul className="md:col-span-9">
           {about.cv.map((row) => (
             <li key={row.title}>

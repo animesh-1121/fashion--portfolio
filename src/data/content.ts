@@ -12,7 +12,7 @@ export const site = {
   role: "Fashion Designer",
   discipline: "Womenswear · Tailoring · Textile",
   location: "Mumbai, India",
-  status: "Final-year fashion design student — open to internships 2027",
+  status: "B.Des Fashion Design, Pearl Academy (2028) — open to internships",
   email: "hello@nishitabajirao.com", // (placeholder)
   socials: [
     { label: "Instagram", href: "https://instagram.com/" },
@@ -201,16 +201,11 @@ export const about = {
   intro:
     "I design clothes that hold a quiet tension between the hand and the machine: tailoring that's been taken apart, cloth that's barely cut, colour grown from plants.",
   bio: [
-    "I'm a final-year fashion design student based in Mumbai, working mostly in womenswear and tailoring. My practice moves between the cutting table and 3D software, using each to question the other.",
+    "I'm a third-year B.Des Fashion Design student at Pearl Academy, based in Mumbai, working mostly in womenswear and tailoring. My practice moves between the cutting table and 3D software, using each to question the other.",
     "I care about slow materials, handloom and natural dye, and about building garments that last longer than a season. Right now I'm looking for internships with houses that take craft seriously.",
   ],
-  // (placeholder) Replace with real education and experience
   cv: [
-    { year: "2023 — 2027", title: "B.Des, Fashion Design", place: "Fashion design school, India" },
-    { year: "2026", title: "Design Intern, Tailoring Studio", place: "Couture atelier, Mumbai" },
-    { year: "2025", title: "Graduate preview, Kora capsule", place: "Student showcase" },
-    { year: "2025", title: "Natural Dye Residency", place: "Handloom cluster, Gujarat" },
-    { year: "2024", title: "Digital Fashion Workshop", place: "CLO 3D & Blender" },
+    { year: "Batch of 2028", title: "B.Des, Fashion Design", place: "Pearl Academy" },
   ],
   skills: {
     Design: ["Womenswear", "Tailoring", "Draping", "Zero-waste cutting", "Natural dyeing"],

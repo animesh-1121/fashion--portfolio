@@ -84,7 +84,7 @@ function Hero() {
         </TLink>
       </div>
       <div data-meta className="mt-4 flex justify-between eyebrow text-stone">
-        <span>Open to internships 2027</span>
+        <span>B.Des Fashion Design · Pearl Academy · 2028</span>
         <span className="hidden md:inline">Scroll for selected work ↓</span>
       </div>
     </section>
