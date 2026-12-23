@@ -73,6 +73,7 @@ function Hero() {
           src={site.portrait}
           alt={`Portrait of ${site.name}`}
           className="col-span-2 md:col-span-6 aspect-[4/3] md:aspect-auto md:h-[68vh]"
+          imgClassName="object-[70%_72%]"
           immediate
           eager
         />

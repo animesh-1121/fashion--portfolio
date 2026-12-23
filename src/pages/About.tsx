@@ -40,7 +40,7 @@ export function About() {
           </FadeUp>
         </div>
         <div className="md:col-span-5">
-          <RevealImage src={about.portrait} alt={`Portrait of ${site.name}`} className="aspect-[4/5] bg-ink-soft" immediate delay={0.2} eager />
+          <RevealImage src={about.portrait} alt={`Portrait of ${site.name}`} className="aspect-[4/5] bg-ink-soft" imgClassName="object-[68%_50%]" immediate delay={0.2} eager />
         </div>
       </section>
 
