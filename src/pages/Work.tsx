@@ -2,8 +2,8 @@ import { DepthImage } from "../motion/DepthImage";
 import { Rule } from "../motion/Reveal";
 import { TLink } from "../motion/Transition";
 import { PageHeader } from "../components/PageHeader";
-import { Tilt } from "../components/Tilt";
-import { collections, disciplines } from "../data/content";
+import { PracticeCards } from "../components/PracticeCards";
+import { collections } from "../data/content";
 import { usePageTitle } from "../components/usePageTitle";
 
 export function Work() {
@@ -40,26 +40,11 @@ export function Work() {
         </div>
       </section>
 
-      {/* Disciplines as tilting glass cards */}
+      {/* Craft & practice */}
       <section className="gutter pb-28 md:pb-40">
         <Rule className="mb-12" />
         <h2 className="display text-[clamp(2rem,4vw,3.5rem)] mb-10">Craft & practice</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {disciplines.map((d) => (
-            <Tilt key={d.to} className="h-full">
-              <TLink to={d.to} data-cursor="Open" className="group relative block h-full overflow-hidden rounded-[4px] aspect-[3/4]">
-                <img src={d.cover} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover brightness-[0.6] transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-110" />
-                <div className="relative h-full flex flex-col justify-between p-6 text-paper" style={{ transform: "translateZ(40px)" }}>
-                  <span className="glass rounded-full w-fit px-3 py-1.5 eyebrow">{d.n}</span>
-                  <div>
-                    <h3 className="display text-4xl mb-3">{d.title}</h3>
-                    <p className="text-paper/85 text-sm leading-relaxed">{d.text}</p>
-                  </div>
-                </div>
-              </TLink>
-            </Tilt>
-          ))}
-        </div>
+        <PracticeCards />
       </section>
     </>
   );
