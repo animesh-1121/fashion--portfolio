@@ -24,7 +24,7 @@ export function Footer() {
   const toTop = () => (lenisRef.current ? lenisRef.current.scrollTo(0, { duration: 2 }) : window.scrollTo({ top: 0, behavior: "smooth" }));
 
   return (
-    <footer ref={ref} className="relative bg-ink text-bone overflow-hidden">
+    <footer ref={ref} className="relative bg-ink-soft text-bone overflow-hidden border-t border-bone/10">
       {!compact && (
         <div className="gutter pt-28 md:pt-40 pb-20 grid md:grid-cols-12 gap-12 items-end">
           <div className="md:col-span-9">

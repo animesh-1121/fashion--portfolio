@@ -38,9 +38,9 @@ export function About() {
           <div data-portrait>
             <RevealImage src={about.portrait} alt={`Portrait of ${site.name}`} className="aspect-[3/4]" immediate delay={0.3} eager />
           </div>
-          <FadeUp className="mt-8 flex flex-col gap-5 text-ink/80 leading-relaxed">
+          <FadeUp className="mt-8 flex flex-col gap-5 text-bone/80 leading-relaxed">
             {about.bio.map((p, i) => <p data-fade key={i}>{p}</p>)}
-            <a data-fade href={`mailto:${site.email}`} className="eyebrow ulink w-fit text-ink mt-2">Download CV on request →</a>
+            <a data-fade href={`mailto:${site.email}`} className="eyebrow ulink w-fit text-bone mt-2">Download CV on request →</a>
           </FadeUp>
         </div>
       </section>
@@ -54,7 +54,7 @@ export function About() {
               <FadeUp className="grid grid-cols-12 gap-4 py-6 md:py-8 items-baseline">
                 <span data-fade className="col-span-12 md:col-span-3 eyebrow text-stone tabular-nums">{row.year}</span>
                 <span data-fade className="col-span-12 md:col-span-6 display text-2xl md:text-4xl">{row.title}</span>
-                <span data-fade className="col-span-12 md:col-span-3 text-ink/70 md:text-right">{row.place}</span>
+                <span data-fade className="col-span-12 md:col-span-3 text-bone/70 md:text-right">{row.place}</span>
               </FadeUp>
             </li>
           ))}
@@ -62,7 +62,7 @@ export function About() {
         </ul>
       </section>
 
-      <section className="bg-ink text-bone gutter py-28 md:py-40">
+      <section className="bg-bone text-ink gutter py-28 md:py-40">
         <div className="grid md:grid-cols-12 gap-10 mb-16">
           <p className="md:col-span-3 eyebrow text-stone">(Capabilities)</p>
           <SplitReveal as="h2" text={["What I bring", "to a studio."]} lineClass={(i) => (i ? "italic text-clay" : "")} className="md:col-span-9 display text-[clamp(2.5rem,6vw,6rem)]" />
@@ -79,7 +79,7 @@ export function About() {
             </FadeUp>
           ))}
         </div>
-        <FadeUp className="mt-24 pt-10 border-t border-bone/15 flex flex-wrap gap-x-10 gap-y-3 eyebrow text-bone/70">
+        <FadeUp className="mt-24 pt-10 border-t border-ink/15 flex flex-wrap gap-x-10 gap-y-3 eyebrow text-ink/70">
           <span data-fade className="text-stone">Recognition</span>
           {selectedPress.map((p) => <span data-fade key={p}>{p}</span>)}
         </FadeUp>

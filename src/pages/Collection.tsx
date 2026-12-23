@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { gsap } from "../motion/gsap";
 import { whenRevealed } from "../motion/gate";
 import { useGsap } from "../motion/useGsap";
+import { DepthImage } from "../motion/DepthImage";
 import { FadeUp, RevealImage, Rule, ScrubText, SplitReveal } from "../motion/Reveal";
 import { TLink } from "../motion/Transition";
 import { collections, type Collection as C } from "../data/content";
@@ -33,12 +34,9 @@ export function Collection() {
 function Hero({ c }: { c: C }) {
   const ref = useGsap<HTMLElement>(({ reduced, root }) => {
     if (reduced) return;
-    const img = root.querySelector("[data-hero-img]");
     const meta = root.querySelectorAll("[data-meta]");
-    gsap.set(img, { scale: 1.25, filter: "brightness(0.4)" });
     gsap.set(meta, { opacity: 0, y: 20 });
     const off = whenRevealed(() => {
-      gsap.to(img, { scale: 1, filter: "brightness(0.78)", duration: 2.4, ease: "expo.out" });
       gsap.to(meta, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, delay: 0.6 });
     });
     gsap.to("[data-hero-inner]", {
@@ -51,10 +49,10 @@ function Hero({ c }: { c: C }) {
   return (
     <section ref={ref} className="relative h-[100svh] overflow-hidden">
       <div data-hero-inner className="absolute inset-0">
-        <img data-hero-img src={c.cover} alt={`${c.title} — cover look`} className="w-full h-full object-cover" style={{ filter: "brightness(0.78)" }} />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/30" />
+        <DepthImage src={c.cover} alt={`${c.title} — cover look`} className="w-full h-full" dim={0.75} immediate eager />
+        <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-ink via-ink/10 to-ink/30" />
       </div>
-      <div className="relative h-full gutter pt-28 pb-10 flex flex-col justify-between">
+      <div className="relative h-full gutter pt-28 pb-10 flex flex-col justify-between pointer-events-none [&_a]:pointer-events-auto">
         <div className="flex justify-between eyebrow text-bone/70">
           <TLink data-meta to="/collections" className="ulink">← All collections</TLink>
           <span data-meta>Collection {c.index} / {String(collections.length).padStart(2, "0")}</span>
@@ -216,7 +214,7 @@ function Next({ c }: { c: C }) {
         />
         <div className="relative flex flex-col items-center text-center gap-6">
           <span className="eyebrow text-bone/60">Next collection — {c.index}</span>
-          <span className="display text-[clamp(3rem,10vw,10rem)] group-hover:italic transition-all duration-700">{c.title}</span>
+          <span className="display text-[clamp(3rem,10vw,10rem)] group-hover:font-serif group-hover:italic transition-all duration-700">{c.title}</span>
           <span className="eyebrow ulink">Continue →</span>
         </div>
       </TLink>

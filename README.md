@@ -1,6 +1,8 @@
 # Nishita Bajirao — Fashion Portfolio
 
-A motion-led editorial portfolio built with React, Vite, Tailwind CSS v4, GSAP (ScrollTrigger) and Lenis smooth scrolling.
+A cinematic, motion-led portfolio built with React, Vite, Tailwind CSS v4, GSAP (ScrollTrigger), Lenis smooth scrolling and a small custom WebGL shader.
+
+Highlights: WebGL depth images (pointer parallax, glass lens, scroll-velocity RGB glitch), frosted-glass UI, curtain page transitions, optional generated ambient sound, 3D tilt cards, before/after sliders, accessible lightbox, and reduced-motion fallbacks throughout.
 
 ## Run it
 
@@ -17,7 +19,7 @@ npm run build    # production build in dist/
 
 ## Pages
 
-Home · Collections · Collection detail (`/collections/:slug`) · Process · About · Contact
+Home · Work · Collections · Collection detail (`/collections/:slug`) · Illustration · Draping & Construction · Digital · Industry · Process · About · Contact
 
 ## Deploying
 

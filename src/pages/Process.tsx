@@ -21,7 +21,7 @@ export function Process() {
           />
         </div>
         <FadeUp className="md:col-span-3 self-end">
-          <p data-fade className="text-lg leading-relaxed text-ink/80">
+          <p data-fade className="text-lg leading-relaxed text-bone/80">
             Five stages, repeated for every collection. Nothing skips the stand; nothing ships without a fitting.
           </p>
         </FadeUp>
@@ -75,7 +75,7 @@ function Steps() {
                 }}
               />
             ))}
-            <div className="absolute z-10 left-5 bottom-5 bg-bone text-ink px-4 py-2 eyebrow tabular-nums">
+            <div className="absolute z-10 left-5 bottom-5 bg-ink text-bone px-4 py-2 eyebrow tabular-nums">
               {processSteps[active].n} / {String(processSteps.length).padStart(2, "0")}
             </div>
           </div>
@@ -92,7 +92,7 @@ function Steps() {
               {s.n}
             </span>
             <h2 data-step-fade className="display text-[clamp(2.5rem,4.5vw,4.5rem)] mt-4">{s.title}</h2>
-            <p data-step-fade className="text-lg leading-relaxed text-ink/75 mt-6 max-w-md">{s.text}</p>
+            <p data-step-fade className="text-lg leading-relaxed text-bone/75 mt-6 max-w-md">{s.text}</p>
           </article>
         ))}
       </div>
@@ -110,7 +110,7 @@ function Materials() {
         <SplitReveal as="h2" text={["Materials", "I return to."]} lineClass={(i) => (i ? "italic" : "")} className="display text-[clamp(2.5rem,6vw,6rem)]" />
         <div className="flex flex-wrap gap-2 mt-12">
           {swatches.map((s, i) => (
-            <span key={s.hex + i} title={s.name} className="w-9 h-9 rounded-full ring-1 ring-ink/10 transition-transform duration-500 hover:scale-125" style={{ background: s.hex }} />
+            <span key={s.hex + i} title={s.name} className="w-9 h-9 rounded-full ring-1 ring-bone/10 transition-transform duration-500 hover:scale-125" style={{ background: s.hex }} />
           ))}
         </div>
       </div>
@@ -118,7 +118,7 @@ function Materials() {
         <ul>
           {all.map((m, i) => (
             <li data-fade key={m} className="group flex items-baseline justify-between py-5 border-b hairline">
-              <span className="display text-2xl md:text-3xl transition-all duration-500 group-hover:italic group-hover:translate-x-3">{m}</span>
+              <span className="display text-2xl md:text-3xl transition-all duration-500 group-hover:font-serif group-hover:italic group-hover:translate-x-3">{m}</span>
               <span className="eyebrow text-stone">{String(i + 1).padStart(2, "0")}</span>
             </li>
           ))}

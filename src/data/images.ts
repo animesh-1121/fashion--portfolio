@@ -23,7 +23,7 @@ for (const [path, url] of Object.entries(local)) {
 }
 
 // AI placeholders from the original mockups, used until a real photo is added.
-const placeholders = {
+const base = {
   "portrait": "https://lh3.googleusercontent.com/aida-public/AB6AXuCLQwGCRG6vBJpoiUUBvYZvhzLG4z5qA4hPXwknwBloN3d0FQVwKob5N_Ok96YHbub9HWqKiPqeg2tTChC-X83rhwFBbDPja2LIEIaXUWH8cx0z6jPs67uaWsTZFpgH2KyVPVQr3INtba3bUD7qi-ViIE_1lSx3hAXtnmgoY0Zg_deYd9i1eyoPWFJSPBETHifrr5BnAA1a6D64-Kta0NFPYRgdIVjmFQDt6fyhrjg",
   "aboutPortrait": "https://lh3.googleusercontent.com/aida-public/AB6AXuC4j3N-1g6MO4sYCfUMUuccQTv_04i2k35FrnBYau9Gr3AZ282Hd1G6nAI5edYrKyukhL7sOpD6acJZqJAmThx1DUJ6t0aRWHBueuirfhclm7zifyeE84M7UAa26xV2oN5hmIER26kXv35r7Qpnra11z1FqNyckzUINbhU_DgVe52q66vBnpy3-jS9HAdUX9r_EGwqbjqrQYih2IITZUvxVYKyNFIbq6JYk5OMyKxA",
   "atelier": "https://lh3.googleusercontent.com/aida-public/AB6AXuDWUTO5N2XeUxV4M1aMWRtEzYzcswZ587K660Kb6oodHZi1yrDw99nGsVefp8T4B9YwPplN3qIKTVC4WT6sacYpZtCZu45T_o75Ae7MCGddykR7QHTlxKE2qZgK9jKsdFQL4ctsivtZaF_nlgt5WGuxDftqognvCj3CJpVN6NOSk6kFpdp_LLYWcpMctZfBhhKaRD8eD0EEDmCMH6RH9fLSDck5PzVa3pagYt3Ofuk",
@@ -62,6 +62,25 @@ const placeholders = {
   "weightP1": "https://lh3.googleusercontent.com/aida-public/AB6AXuCtRj44_KtCTEZwDQTzEFQ_zhxL2tHNi5JJC8QhfIPU_GO-Es716ldWxNdBsZi1NvtO5aQT7UzMOOAnmSQOnIkWr0is7BzyV0rDBkCbFxZgOoSdziNmzR-_VPfwqA8jECseSXgPLcI-cKvsfOXU17T37QBUjVAoO3ZssSKOmyjJutkkH4M_SGcg-7-2IcBSowswzPdherrWizRwSslYDsRJrA-LwakWcWi2cpzjEnY",
   "weightP2": "https://lh3.googleusercontent.com/aida-public/AB6AXuD_fbgqTKtKFFgRBoutiLU36W5n0MRPSHVFQq_B7ukvCr8kJ1_TCmkMDLEwFdbDt64IseCDZTMhE0FHSgSb_Q2Qcd35SPqDuMepTWmSaD7dhgDy9VDo2CwgmgK7WEeXzHZad6_sqyPmYsCi5uq8BQAU_1di_Kmc23w9DUQHmghOIJor5hRYekK4gYUj766wXWHMRxIOPREEnxi8X9LqumdTOIAjKZS9kErheru81Y4",
 } as const;
+
+// Slots for Illustration, Draping, Digital and Industry. Until real photos are added
+// they borrow the closest existing placeholder.
+const sections = {
+  illus1: base.weightP1, illus2: base.lapelP1, illus3: base.madderP1, illus4: base.lapel1,
+  illus5: base.madder1, illus6: base.kora1, illus7: base.weight2, illus8: base.lapel3,
+  drape1Toile: base.lapelP2, drape1Fit: base.koraP2, drape1Final: base.lapel2, drape1Detail: base.lapelP4,
+  drape2Toile: base.kora3, drape2Fit: base.koraP1, drape2Final: base.koraCover, drape2Detail: base.koraP4,
+  digital1Render: base.weightCover, digital1Real: base.weight2,
+  digital2Render: base.weight3, digital2Real: base.weightP2,
+  flat1: base.lapelP3, flat2: base.weight3, flat3: base.lapelP1, flat4: base.madderP1,
+  board1: base.madderP2, board2: base.koraP3,
+  industry1a: base.atelier, industry1b: base.lapelP5,
+  industry2a: base.madder2, industry2b: base.madderP3,
+  industry3a: base.weight1, industry3b: base.kora2,
+  industry4a: base.table, industry4b: base.madder4,
+};
+
+const placeholders = { ...base, ...sections };
 
 type Slot = keyof typeof placeholders;
 

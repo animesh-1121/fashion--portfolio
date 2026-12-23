@@ -26,7 +26,7 @@ export function Collections() {
           />
         </div>
         <FadeUp className="md:col-span-4 self-end">
-          <p data-fade className="text-lg leading-relaxed text-ink/80 max-w-md">
+          <p data-fade className="text-lg leading-relaxed text-bone/80 max-w-md">
             Four bodies of work from my degree: tailoring, zero-waste draping, natural dye and digital fashion. Each opens into the full story, from first sketch to final look.
           </p>
         </FadeUp>
@@ -48,11 +48,11 @@ export function Collections() {
             <div className="mt-6 flex items-start justify-between gap-6">
               <div>
                 <p className="eyebrow text-stone mb-2">{c.index} — {c.season}</p>
-                <h2 className="display text-[clamp(2rem,4vw,3.6rem)] transition-all duration-700 group-hover:italic">{c.title}</h2>
+                <h2 className="display text-[clamp(2rem,4vw,3.6rem)] transition-all duration-700 group-hover:font-serif group-hover:italic">{c.title}</h2>
               </div>
               <span className="eyebrow pt-1">{c.year}</span>
             </div>
-            <p className="mt-3 text-ink/70 max-w-md">{c.tagline}</p>
+            <p className="mt-3 text-bone/70 max-w-md">{c.tagline}</p>
           </TLink>
         ))}
       </div>

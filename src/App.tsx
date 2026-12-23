@@ -3,6 +3,7 @@ import { SmoothScroll } from "./motion/SmoothScroll";
 import { Preloader } from "./motion/Preloader";
 import { Cursor } from "./motion/Cursor";
 import { TransitionProvider } from "./motion/Transition";
+import { SoundProvider } from "./motion/Sound";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
@@ -12,6 +13,11 @@ import { Process } from "./pages/Process";
 import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
 import { NotFound } from "./pages/NotFound";
+import { Work } from "./pages/Work";
+import { Illustration } from "./pages/Illustration";
+import { Draping } from "./pages/Draping";
+import { Digital } from "./pages/Digital";
+import { Industry } from "./pages/Industry";
 
 function Page() {
   const location = useLocation();
@@ -22,6 +28,11 @@ function Page() {
         <Route path="/" element={<Home />} />
         <Route path="/collections" element={<Collections />} />
         <Route path="/collections/:slug" element={<Collection />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/illustration" element={<Illustration />} />
+        <Route path="/draping" element={<Draping />} />
+        <Route path="/digital" element={<Digital />} />
+        <Route path="/industry" element={<Industry />} />
         <Route path="/process" element={<Process />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
@@ -34,6 +45,7 @@ function Page() {
 export default function App() {
   return (
     <BrowserRouter>
+      <SoundProvider>
       <SmoothScroll />
       <Preloader />
       <TransitionProvider>
@@ -48,6 +60,7 @@ export default function App() {
         <Cursor />
       </TransitionProvider>
       <div className="grain" aria-hidden />
+      </SoundProvider>
     </BrowserRouter>
   );
 }

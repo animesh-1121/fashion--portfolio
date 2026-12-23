@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { gsap, ScrollTrigger, reducedMotion } from "./gsap";
 import { closeGate, openGate } from "./gate";
 import { lenisRef, scrollToTop } from "./SmoothScroll";
+import { getSound } from "./Sound";
 
 type Go = (to: string) => void;
 const TransitionCtx = createContext<Go>(() => {});
@@ -36,6 +37,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     }
     busy.current = true;
     lenisRef.current?.stop();
+    getSound()?.whoosh();
     if (label.current) label.current.textContent = titleFor(to);
     const c = curtain.current!;
     gsap.timeline()
@@ -71,10 +73,10 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       <div
         ref={curtain}
         aria-hidden
-        className="fixed inset-0 z-[80] bg-ink text-bone items-center justify-center hidden"
+        className="fixed inset-0 z-[80] bg-ink-soft text-bone items-center justify-center hidden"
       >
         <span className="block overflow-hidden">
-          <span ref={label} className="block display italic text-[clamp(2.5rem,7vw,6rem)] capitalize">Index</span>
+          <span ref={label} className="block font-serif italic text-[clamp(2.5rem,7vw,6rem)] capitalize tracking-[-0.02em]">Index</span>
         </span>
       </div>
     </TransitionCtx.Provider>

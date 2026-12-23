@@ -35,4 +35,13 @@ Portrait (tall, 3:4 or 4:5) crops best almost everywhere.
 | `weight-1`, `weight-2` | Looks 02–03 | 3:4 portrait |
 | `weight-3`, `weight-p1`, `weight-p2` | Behind the work (p1 is also Process "Sketch") | square |
 
+## Illustration, Draping, Digital, Industry
+| `illus-1` … `illus-8` | Illustration gallery | any (3:4 / 4:5 best) |
+| `drape-1-toile`, `drape-1-fit`, `drape-1-detail`, `drape-1-final` | Draping project 1 steps (toile vs final also feeds the slider) | 3:4 |
+| `drape-2-toile`, `drape-2-fit`, `drape-2-detail`, `drape-2-final` | Draping project 2 steps | 3:4 |
+| `digital-1-render`, `digital-1-real`, `digital-2-render`, `digital-2-real` | 3D render vs real garment sliders | 4:5 |
+| `flat-1` … `flat-4` | Technical flats / CAD | square |
+| `board-1`, `board-2` | Presentation boards | 16:10 |
+| `industry-1-a`, `industry-1-b` … `industry-4-a`, `industry-4-b` | Two images per industry project | 3:4 |
+
 Renaming collections, changing captions, or adding/removing looks: edit `src/data/content.ts`.

@@ -68,7 +68,7 @@ export function Contact() {
             <div data-fade className="flex flex-col gap-3">
               <span className="eyebrow text-stone">Based in</span>
               <span>{site.location}</span>
-              <span className="text-ink/70">{site.status}</span>
+              <span className="text-bone/70">{site.status}</span>
             </div>
           </FadeUp>
 
@@ -86,7 +86,7 @@ export function Contact() {
                     key={r}
                     onClick={() => setReason(r)}
                     aria-pressed={reason === r}
-                    className={`px-5 py-2.5 rounded-full border text-sm transition-colors duration-500 ${reason === r ? "bg-ink text-bone border-ink" : "border-ink/20 hover:border-ink"}`}
+                    className={`px-5 py-2.5 rounded-full border text-sm transition-colors duration-500 ${reason === r ? "bg-bone text-ink border-bone" : "border-bone/20 hover:border-bone"}`}
                   >
                     {r}
                   </button>
@@ -98,7 +98,7 @@ export function Contact() {
             <Field name="message" label="Tell me a little about it" textarea />
             <div data-fade>
               <Magnetic strength={0.3}>
-                <button type="submit" className="group relative overflow-hidden rounded-full bg-ink text-bone px-10 py-5 eyebrow">
+                <button type="submit" className="group relative overflow-hidden rounded-full bg-bone text-ink px-10 py-5 eyebrow">
                   <span className="absolute inset-0 bg-clay translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[var(--ease-out-expo)]" />
                   <span className="relative">Send message →</span>
                 </button>
@@ -113,7 +113,7 @@ export function Contact() {
 
 function Field({ name, label, type = "text", textarea }: { name: string; label: string; type?: string; textarea?: boolean }) {
   const cls =
-    "peer w-full bg-transparent border-0 border-b border-ink/20 py-3 text-xl outline-none focus:border-ink transition-colors placeholder-transparent";
+    "peer w-full bg-transparent border-0 border-b border-bone/20 py-3 text-xl outline-none focus:border-bone transition-colors placeholder-transparent";
   return (
     <label data-fade className="relative block pt-5">
       {textarea ? (
@@ -121,7 +121,7 @@ function Field({ name, label, type = "text", textarea }: { name: string; label: 
       ) : (
         <input name={name} type={type} required placeholder={label} className={cls} />
       )}
-      <span className="absolute left-0 top-8 text-ink/50 text-xl transition-all duration-500 ease-[var(--ease-out-expo)] pointer-events-none peer-focus:top-0 peer-focus:text-xs peer-focus:tracking-[0.2em] peer-focus:uppercase peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:tracking-[0.2em] peer-[:not(:placeholder-shown)]:uppercase">
+      <span className="absolute left-0 top-8 text-bone/50 text-xl transition-all duration-500 ease-[var(--ease-out-expo)] pointer-events-none peer-focus:top-0 peer-focus:text-xs peer-focus:tracking-[0.2em] peer-focus:uppercase peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:tracking-[0.2em] peer-[:not(:placeholder-shown)]:uppercase">
         {label}
       </span>
       {/* Animated focus underline */}
