@@ -53,8 +53,9 @@ export function Footer() {
 
       <div className={`gutter grid grid-cols-2 md:grid-cols-4 gap-10 py-12 border-t border-bone/15 ${compact ? "pt-20" : ""}`}>
         <div className="flex flex-col gap-3">
-          <span className="eyebrow text-stone">Email</span>
-          <a href={`mailto:${site.email}`} className="ulink w-fit">{site.email}</a>
+          <span className="eyebrow text-stone">Contact</span>
+          <a href={`mailto:${site.email}`} className="ulink w-fit break-all">{site.email}</a>
+          <a href={site.phoneHref} className="ulink w-fit">{site.phone}</a>
         </div>
         <div className="flex flex-col gap-3">
           <span className="eyebrow text-stone">Elsewhere</span>

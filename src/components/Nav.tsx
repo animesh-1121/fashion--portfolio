@@ -147,7 +147,10 @@ export function Nav() {
           </div>
         </div>
         <div data-menu-fade className="flex flex-wrap justify-between gap-4 eyebrow text-bone/70">
-          <a href={`mailto:${site.email}`} className="normal-case tracking-normal text-base text-bone">{site.email}</a>
+          <span className="flex flex-wrap gap-x-6 gap-y-1 normal-case tracking-normal text-base text-bone">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.phoneHref}>{site.phone}</a>
+          </span>
           <div className="flex gap-6">
             {site.socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>

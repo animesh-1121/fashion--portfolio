@@ -60,9 +60,11 @@ export function Contact() {
 
           <FadeUp className="grid grid-cols-2 gap-8">
             <div data-fade className="flex flex-col gap-3">
-              <span className="eyebrow text-stone">Elsewhere</span>
+              <span className="eyebrow text-stone">Phone</span>
+              <a href={site.phoneHref} className="ulink w-fit">{site.phone}</a>
+              <span className="eyebrow text-stone mt-4">Elsewhere</span>
               {site.socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="ulink w-fit">{s.label}</a>
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="ulink w-fit">{s.label} — @nishitabajirao_</a>
               ))}
             </div>
             <div data-fade className="flex flex-col gap-3">

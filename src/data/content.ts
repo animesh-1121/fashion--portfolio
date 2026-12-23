@@ -13,11 +13,11 @@ export const site = {
   discipline: "Womenswear · Tailoring · Textile",
   location: "Mumbai, India",
   status: "B.Des Fashion Design, Pearl Academy (2028) — open to internships",
-  email: "hello@nishitabajirao.com", // (placeholder)
+  email: "nishitabajirao@gmail.com",
+  phone: "+91 72496 89630",
+  phoneHref: "tel:+917249689630",
   socials: [
-    { label: "Instagram", href: "https://instagram.com/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" },
-    { label: "Behance", href: "https://behance.net/" },
+    { label: "Instagram", href: "https://www.instagram.com/nishitabajirao_/" },
   ],
   portrait: img.portrait,
 };
