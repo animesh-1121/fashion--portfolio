@@ -8,7 +8,7 @@ export function NextSection({ to, label }: { to: string; label: string }) {
       <Rule />
       <TLink to={to} data-cursor="Next" className="group flex flex-col md:flex-row md:items-end justify-between gap-6 pt-14">
         <span className="eyebrow text-stone">Next</span>
-        <span className="display text-[clamp(2.75rem,8vw,8rem)] transition-all duration-700 group-hover:font-serif group-hover:italic group-hover:text-clay">
+        <span className="display text-[clamp(2.75rem,8vw,8rem)] transition-all duration-700  group-hover:text-clay">
           {label} →
         </span>
       </TLink>

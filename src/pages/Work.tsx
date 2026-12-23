@@ -12,7 +12,7 @@ export function Work() {
     <>
       <PageHeader
         tag="Index of work"
-        lines={["Everything", "I make."]}
+        lines={["Work"]}
         intro="Four collections, plus the skills behind them: drawing, draping and construction, digital design, and work with industry."
       />
 
@@ -32,7 +32,7 @@ export function Work() {
                 </span>
               </div>
               <div className="mt-5 flex items-baseline justify-between gap-4">
-                <h3 className="display text-[clamp(1.8rem,3vw,2.8rem)] transition-all duration-500 group-hover:font-serif group-hover:italic">{c.title}</h3>
+                <h3 className="display text-[clamp(1.8rem,3vw,2.8rem)] transition-all duration-500 ">{c.title}</h3>
                 <span className="eyebrow text-stone">{c.season} · {c.year}</span>
               </div>
             </TLink>
@@ -43,7 +43,7 @@ export function Work() {
       {/* Disciplines as tilting glass cards */}
       <section className="gutter pb-28 md:pb-40">
         <Rule className="mb-12" />
-        <h2 className="display text-[clamp(2rem,4vw,3.5rem)] mb-10">Craft & <span className="italic">practice</span></h2>
+        <h2 className="display text-[clamp(2rem,4vw,3.5rem)] mb-10">Craft & practice</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {disciplines.map((d) => (
             <Tilt key={d.to} className="h-full">

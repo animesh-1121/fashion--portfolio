@@ -13,7 +13,7 @@ export function Draping() {
     <>
       <PageHeader
         tag="Draping & construction"
-        lines={["Made on", "the stand."]}
+        lines={["Draping &", "Construction"]}
         intro="Proof of making, not just designing: toiles, fittings, the corrections in between, and the finished garment. Drag the sliders to compare toile and final."
       />
       {drapingProjects.map((p, i) => (

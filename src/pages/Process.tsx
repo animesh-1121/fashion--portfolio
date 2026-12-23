@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { gsap, ScrollTrigger } from "../motion/gsap";
 import { useGsap } from "../motion/useGsap";
-import { FadeUp, Marquee, RevealImage, SplitReveal } from "../motion/Reveal";
+import { FadeUp, RevealImage, SplitReveal } from "../motion/Reveal";
 import { processSteps, collections } from "../data/content";
 import { usePageTitle } from "../components/usePageTitle";
 
@@ -14,7 +14,7 @@ export function Process() {
           <p className="eyebrow text-stone mb-6">How I work</p>
           <SplitReveal
             as="h1"
-            text={["From archive", "to atelier."]}
+            text={["Process"]}
             lineClass={(i) => (i ? "italic pl-[10vw]" : "")}
             immediate
             className="display text-[clamp(3.5rem,11vw,11rem)]"
@@ -27,11 +27,6 @@ export function Process() {
         </FadeUp>
       </header>
       <Steps />
-      <Marquee
-        items={["Research", "Sketch", "Drape", "Toile", "Fit", "Finish"]}
-        className="display italic text-[clamp(3rem,10vw,9rem)] py-10 md:py-16 border-y hairline"
-        speed={35}
-      />
       <Materials />
     </>
   );
@@ -107,7 +102,7 @@ function Materials() {
     <section className="gutter py-28 md:py-40 grid md:grid-cols-12 gap-12">
       <div className="md:col-span-5">
         <p className="eyebrow text-stone mb-6">The library</p>
-        <SplitReveal as="h2" text={["Materials", "I return to."]} lineClass={(i) => (i ? "italic" : "")} className="display text-[clamp(2.5rem,6vw,6rem)]" />
+        <SplitReveal as="h2" text={["Materials"]} className="display text-[clamp(2.5rem,6vw,6rem)]" />
         <div className="flex flex-wrap gap-2 mt-12">
           {swatches.map((s, i) => (
             <span key={s.hex + i} title={s.name} className="w-9 h-9 rounded-full ring-1 ring-bone/10 transition-transform duration-500 hover:scale-125" style={{ background: s.hex }} />
@@ -118,7 +113,7 @@ function Materials() {
         <ul>
           {all.map((m, i) => (
             <li data-fade key={m} className="group flex items-baseline justify-between py-5 border-b hairline">
-              <span className="display text-2xl md:text-3xl transition-all duration-500 group-hover:font-serif group-hover:italic group-hover:translate-x-3">{m}</span>
+              <span className="display text-2xl md:text-3xl transition-all duration-500  group-hover:translate-x-3">{m}</span>
               <span className="eyebrow text-stone">{String(i + 1).padStart(2, "0")}</span>
             </li>
           ))}

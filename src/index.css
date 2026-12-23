@@ -40,7 +40,6 @@
   a, button { cursor: pointer; }
   :focus-visible { outline: 1px solid var(--color-clay); outline-offset: 4px; }
   @media (pointer: fine) {
-    html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
   }
 }
 
@@ -58,11 +57,8 @@
     letter-spacing: -0.045em;
     line-height: 0.92;
   }
-  /* Italic inside a sans headline switches to the serif: the signature accent. */
-  .display .italic, .display.italic, .display em, .font-serif {
-    font-family: var(--font-serif);
-    letter-spacing: -0.02em;
-  }
+  /* Headlines stay in one typeface; "italic" lines render upright. */
+  .display .italic, .display.italic, .display em { font-style: normal; }
 
   /* Optical glass: frosted, with a bright top edge and soft inner glow. */
   .glass {
@@ -77,7 +73,7 @@
     display: inline-flex; align-items: center; gap: 0.6em;
     font-family: var(--font-sans); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
   }
-  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: var(--color-clay); box-shadow: none; }
+  
   .gutter { padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
   .hairline { border-color: color-mix(in oklab, currentColor 18%, transparent); }
 

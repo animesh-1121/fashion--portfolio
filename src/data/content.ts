@@ -46,7 +46,7 @@ export const collections: Collection[] = [
     title: "Anatomy of the Lapel",
     year: "2026",
     season: "Graduate Collection",
-    tagline: "Tailoring, taken apart and rebuilt with intent.",
+    tagline: "Womenswear tailoring study in wool-cashmere.",
     statement:
       "A study of the most overlooked line in menswear tailoring, borrowed for women. Each piece exaggerates the roll of a lapel until it becomes architecture: unpadded shoulders, hand pick-stitched edges and horn buttons, cut from charcoal wool-cashmere.",
     cover: img.lapelCover,
@@ -78,7 +78,7 @@ export const collections: Collection[] = [
     title: "Kora",
     year: "2025",
     season: "Zero-Waste Capsule",
-    tagline: "One uncut length of cloth. Nothing thrown away.",
+    tagline: "Zero-waste capsule in handloom kora cotton.",
     statement:
       "Kora means unbleached. Every garment begins as a single rectangle of handloom cotton, draped directly on the stand and never cut into waste. The folds do the work of the pattern; the selvedge becomes the hem.",
     cover: img.koraCover,
@@ -109,7 +109,7 @@ export const collections: Collection[] = [
     title: "Madder & Monsoon",
     year: "2025",
     season: "Natural Dye Study",
-    tagline: "Colour grown from roots, rinds and rain.",
+    tagline: "Natural dye study with madder, indigo and pomegranate.",
     statement:
       "A dye journal turned into a collection. Khadi and tussar silk are dyed with madder root, pomegranate rind and indigo, then pleated so the light catches every uneven tone. No two pieces share a colour.",
     cover: img.madderCover,
@@ -139,7 +139,7 @@ export const collections: Collection[] = [
     title: "Weightless",
     year: "2024",
     season: "Digital Fashion · 3D",
-    tagline: "Garments made for a body that floats.",
+    tagline: "Digital fashion collection built in CLO 3D.",
     statement:
       "Designed entirely in 3D cloth simulation, Weightless asks what silk does without gravity. Organza and habotai are simulated, re-patterned and fed back into real samples, so the physical and digital pieces inform each other.",
     cover: img.weightCover,
@@ -199,10 +199,10 @@ export const processSteps = [
 export const about = {
   portrait: img.aboutPortrait,
   intro:
-    "I design clothes that hold a quiet tension between the hand and the machine: tailoring that's been taken apart, cloth that's barely cut, colour grown from plants.",
+    "Womenswear and tailoring, with a focus on draping, zero-waste cutting and natural dye.",
   bio: [
-    "I'm a third-year B.Des Fashion Design student at Pearl Academy, based in Mumbai, working mostly in womenswear and tailoring. My practice moves between the cutting table and 3D software, using each to question the other.",
-    "I care about slow materials, handloom and natural dye, and about building garments that last longer than a season. Right now I'm looking for internships with houses that take craft seriously.",
+    "I'm a third-year B.Des Fashion Design student at Pearl Academy, based in Mumbai, working mostly in womenswear and tailoring. I work between the cutting table and 3D software (CLO 3D, Blender).",
+    "My interests are handloom, natural dye and long-lasting construction. I am currently looking for design internships.",
   ],
   cv: [
     { year: "Batch of 2028", title: "B.Des, Fashion Design", place: "Pearl Academy" },

@@ -4,12 +4,11 @@ import { useGsap } from "../motion/useGsap";
 import { Magnetic, SplitReveal } from "../motion/Reveal";
 import { TLink } from "../motion/Transition";
 import { lenisRef } from "../motion/SmoothScroll";
-import { navLinks, useLocalTime } from "./Nav";
+import { navLinks } from "./Nav";
 import { site } from "../data/content";
 
 export function Footer() {
   const { pathname } = useLocation();
-  const time = useLocalTime();
   const compact = pathname === "/contact";
 
   // The giant wordmark rises into place as the footer scrolls in.
@@ -31,8 +30,8 @@ export function Footer() {
             <p className="eyebrow text-stone mb-8">Next step</p>
             <SplitReveal
               as="h2"
-              text={["Let's make", "something worth", "keeping."]}
-              lineClass={(i) => (i === 2 ? "italic text-clay" : "")}
+              text={["Get in touch"]}
+              
               className="display text-[clamp(3rem,9vw,9.5rem)]"
             />
           </div>
@@ -72,14 +71,13 @@ export function Footer() {
         <div className="flex flex-col gap-3">
           <span className="eyebrow text-stone">Studio</span>
           <span>{site.location}</span>
-          <span className="tabular-nums text-bone/70">{time} IST</span>
         </div>
       </div>
 
       <div data-wordmark className="gutter overflow-hidden" aria-hidden>
         <div className="display text-[15.2vw] leading-[0.8] whitespace-nowrap flex justify-between translate-y-[6%]">
           {site.name.split("").map((c, i) => (
-            <span key={i} data-mark className={`inline-block ${c === " " ? "w-[0.2em]" : ""} ${i > site.first.length ? "italic" : ""}`}>{c}</span>
+            <span key={i} data-mark className={`inline-block ${c === " " ? "w-[0.2em]" : ""} `}>{c}</span>
           ))}
         </div>
       </div>

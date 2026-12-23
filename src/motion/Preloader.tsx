@@ -4,12 +4,14 @@ import { openGate } from "./gate";
 import { lenisRef } from "./SmoothScroll";
 import { site } from "../data/content";
 
-/** First-load intro: a seam stitches across, a counter runs to 100, the name rises, then the panel lifts. */
+/**
+ * First-load intro, kept quiet: the name rises into place, a single hairline
+ * draws beneath it, then the white panel lifts away to reveal the page.
+ */
 export function Preloader() {
   const [done, setDone] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
-  // Hold smooth scroll still while the intro plays (SmoothScroll mounts just before this).
   useEffect(() => {
     if (!reducedMotion()) lenisRef.current?.stop();
   }, []);
@@ -21,26 +23,18 @@ export function Preloader() {
       return;
     }
     document.documentElement.style.overflow = "hidden";
-    const counter = { v: 0 };
-    const num = root.current!.querySelector<HTMLElement>("[data-count]")!;
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ paused: true });
-      tl.from("[data-letter]", { yPercent: 120, duration: 1.1, stagger: 0.035, ease: "expo.out" }, 0.1)
-        .fromTo("[data-seam]", { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: "power2.inOut" }, 0.2)
-        .to(counter, {
-          v: 100,
-          duration: 1.8,
-          ease: "power2.inOut",
-          onUpdate: () => (num.textContent = String(Math.round(counter.v)).padStart(3, "0")),
-        }, 0.2)
-        .to("[data-letter]", { yPercent: -120, duration: 0.7, stagger: 0.02, ease: "expo.in" }, 2.1)
-        .to("[data-fade]", { opacity: 0, duration: 0.4 }, 2.2)
-        .to(root.current, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.1, ease: "expo.inOut" }, 2.5)
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+      tl.from("[data-name]", { yPercent: 105, duration: 1.4 }, 0.15)
+        .from("[data-role]", { opacity: 0, y: 8, duration: 1 }, 0.55)
+        .fromTo("[data-line]", { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "power3.inOut" }, 0.4)
+        .to("[data-inner]", { opacity: 0, y: -12, duration: 0.6, ease: "power2.in" }, 1.85)
+        .to(root.current, { yPercent: -100, duration: 1, ease: "expo.inOut" }, 2.2)
         .add(() => {
           document.documentElement.style.overflow = "";
           lenisRef.current?.start();
           openGate();
-        }, 2.85)
+        }, 2.5)
         .add(() => setDone(true));
       // Wait for fonts so the name doesn't swap mid-animation.
       (document.fonts?.ready ?? Promise.resolve()).then(() => tl.play());
@@ -53,40 +47,18 @@ export function Preloader() {
 
   if (done) return null;
 
-  const letters = site.name.split("");
   return (
-    <div
-      ref={root}
-      className="fixed inset-0 z-[100] bg-ink text-bone flex flex-col justify-between gutter py-8"
-      style={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      aria-hidden="true"
-    >
-      <div data-fade className="flex justify-between eyebrow text-bone/60">
-        <span>Portfolio</span>
-        <span>{new Date().getFullYear()}</span>
-      </div>
-
-      <div className="flex flex-col items-center gap-8">
-        <div className="display text-[clamp(2.5rem,8vw,7rem)] flex overflow-hidden pb-2">
-          {letters.map((l, i) => (
-            <span key={i} data-letter className={`inline-block ${l === " " ? "w-[0.3em]" : ""} ${i >= site.first.length ? "italic" : ""}`}>
-              {l}
-            </span>
-          ))}
+    <div ref={root} className="fixed inset-0 z-[100] bg-ink text-bone flex items-center justify-center" aria-hidden="true">
+      <div data-inner className="flex flex-col items-center text-center">
+        <div className="overflow-hidden pb-1">
+          <p data-name className="text-[clamp(1.6rem,3.2vw,2.6rem)] tracking-[-0.03em] font-[family-name:var(--font-display)]">
+            {site.name}
+          </p>
         </div>
-        {/* The seam: a dashed stitch line drawing across */}
-        <div data-fade className="w-[min(60vw,520px)] h-px relative overflow-hidden">
-          <div
-            data-seam
-            className="absolute inset-0 origin-left"
-            style={{ backgroundImage: "repeating-linear-gradient(90deg, #111111 0 8px, transparent 8px 14px)" }}
-          />
+        <div className="w-[min(46vw,260px)] h-px bg-bone/10 my-5 overflow-hidden">
+          <div data-line className="h-full bg-bone origin-left" />
         </div>
-      </div>
-
-      <div data-fade className="flex justify-between items-end">
-        <span className="eyebrow text-bone/60">{site.role}</span>
-        <span data-count className="display text-[clamp(3rem,10vw,9rem)] tabular-nums leading-none">000</span>
+        <p data-role className="eyebrow text-stone">{site.role}</p>
       </div>
     </div>
   );

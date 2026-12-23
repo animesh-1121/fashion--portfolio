@@ -60,7 +60,7 @@ function Hero({ c }: { c: C }) {
         <div>
           <p data-meta className="eyebrow text-bone/70 mb-6">{c.season} — {c.year}</p>
           <SplitReveal as="h1" text={c.title} immediate delay={0.2} className="display text-[clamp(3.5rem,11vw,12rem)] max-w-[14ch]" />
-          <p data-meta className="mt-8 text-lg md:text-xl text-bone/80 max-w-xl italic font-[family-name:var(--font-display)]">{c.tagline}</p>
+          <p data-meta className="mt-8 text-lg md:text-xl text-bone/80 max-w-xl font-[family-name:var(--font-display)]">{c.tagline}</p>
         </div>
       </div>
     </section>
@@ -80,7 +80,7 @@ function Statement({ c }: { c: C }) {
 
   return (
     <section ref={ref} className="gutter py-28 md:py-40 grid md:grid-cols-12 gap-12">
-      <p className="md:col-span-3 eyebrow text-stone">(The idea)</p>
+      <p className="md:col-span-3 eyebrow text-stone">The idea</p>
       <div className="md:col-span-9">
         <ScrubText text={c.statement} className="display text-[clamp(1.7rem,3.6vw,3.6rem)] leading-[1.12] tracking-[-0.02em]" />
 
@@ -102,7 +102,6 @@ function Statement({ c }: { c: C }) {
               {c.materials.map((m) => (
                 <li data-fade key={m} className="py-3 border-b border-bone/15 flex justify-between">
                   <span>{m}</span>
-                  <span className="text-clay">✦</span>
                 </li>
               ))}
             </ul>
@@ -149,7 +148,7 @@ function Runway({ c }: { c: C }) {
   return (
     <section ref={ref} className="relative md:h-[100svh] md:overflow-hidden bg-ink-soft">
       <div className="gutter pt-16 md:pt-24 pb-10 md:absolute md:top-0 md:inset-x-0 flex items-end justify-between z-10">
-        <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">The <span className="italic">looks</span></h2>
+        <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">Looks</h2>
         <span className="eyebrow text-bone/60">{c.looks.length} looks</span>
       </div>
 
@@ -182,8 +181,8 @@ function ProcessStrip({ c }: { c: C }) {
   return (
     <section className="gutter py-28 md:py-40">
       <div className="grid md:grid-cols-12 gap-8 mb-16">
-        <p className="md:col-span-3 eyebrow text-stone">(Behind the work)</p>
-        <SplitReveal as="h2" text={["Sketch, toile,", "detail."]} lineClass={(i) => (i ? "italic" : "")} className="md:col-span-9 display text-[clamp(2.5rem,6vw,6rem)]" />
+        <p className="md:col-span-3 eyebrow text-stone">Behind the work</p>
+        <SplitReveal as="h2" text={["Process"]} className="md:col-span-9 display text-[clamp(2.5rem,6vw,6rem)]" />
       </div>
       <div className="grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-6">
         {c.process.map((p, i) => (
@@ -214,7 +213,7 @@ function Next({ c }: { c: C }) {
         />
         <div className="relative flex flex-col items-center text-center gap-6">
           <span className="eyebrow text-bone/60">Next collection — {c.index}</span>
-          <span className="display text-[clamp(3rem,10vw,10rem)] group-hover:font-serif group-hover:italic transition-all duration-700">{c.title}</span>
+          <span className="display text-[clamp(3rem,10vw,10rem)]  transition-all duration-700">{c.title}</span>
           <span className="eyebrow ulink">Continue →</span>
         </div>
       </TLink>

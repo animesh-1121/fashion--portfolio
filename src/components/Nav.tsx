@@ -4,7 +4,6 @@ import { gsap, ScrollTrigger, reducedMotion } from "../motion/gsap";
 import { whenRevealed } from "../motion/gate";
 import { lenisRef } from "../motion/SmoothScroll";
 import { TLink } from "../motion/Transition";
-import { SoundToggle } from "../motion/Sound";
 import { disciplines, site } from "../data/content";
 
 export const navLinks = [
@@ -32,7 +31,6 @@ export function Nav() {
   const overlay = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const time = useLocalTime();
 
   // Slide in after the intro, then hide on scroll down / show on scroll up.
   useLayoutEffect(() => {
@@ -81,11 +79,10 @@ export function Nav() {
     <>
       <header ref={header} className="fixed top-0 inset-x-0 z-[70] gutter py-5">
         <nav className="flex items-center justify-between gap-6" aria-label="Main">
-          <TLink to="/" className="text-[1.35rem] font-[family-name:var(--font-display)] tracking-[-0.04em] leading-none text-bone" aria-label={`${site.name} — home`}>
-            nishita <span className="font-serif italic">bajirao</span>
+          <TLink to="/" className="text-[1.15rem] font-[family-name:var(--font-display)] tracking-[-0.03em] leading-none text-bone" aria-label={`${site.name} — home`}>
+            Nishita Bajirao
           </TLink>
 
-          <span className="eyebrow hidden lg:inline tabular-nums text-bone/70">Mumbai — {time} IST</span>
 
           <div className="flex items-center gap-2">
             <ul className="glass rounded-full hidden md:flex items-center gap-1 p-1">
@@ -101,7 +98,6 @@ export function Nav() {
                 </li>
               ))}
             </ul>
-            <SoundToggle />
             <button
               className="glass rounded-full h-11 px-5 text-sm flex items-center gap-3"
               onClick={() => setOpen((v) => !v)}
@@ -132,7 +128,7 @@ export function Nav() {
               <li key={l.to} className="overflow-hidden">
                 <TLink to={l.to} data-menu-item className="group flex items-baseline gap-4 display text-[clamp(3rem,10vw,8.5rem)] leading-[1]">
                   <span className="eyebrow text-stone w-8">0{i + 1}</span>
-                  <span className={`transition-all duration-500 ${isActive(l.to) ? "font-serif italic text-clay" : "group-hover:font-serif group-hover:italic"}`}>{l.label}</span>
+                  <span className={`transition-all duration-500 ${isActive(l.to) ? "text-clay" : "group-hover:text-stone"}`}>{l.label}</span>
                 </TLink>
               </li>
             ))}

@@ -48,7 +48,7 @@ export function Collections() {
             <div className="mt-6 flex items-start justify-between gap-6">
               <div>
                 <p className="eyebrow text-stone mb-2">{c.index} — {c.season}</p>
-                <h2 className="display text-[clamp(2rem,4vw,3.6rem)] transition-all duration-700 group-hover:font-serif group-hover:italic">{c.title}</h2>
+                <h2 className="display text-[clamp(2rem,4vw,3.6rem)] transition-all duration-700 ">{c.title}</h2>
               </div>
               <span className="eyebrow pt-1">{c.year}</span>
             </div>

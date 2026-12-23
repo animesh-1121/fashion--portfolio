@@ -23,10 +23,10 @@ export function About() {
       <section ref={ref} className="gutter pt-36 md:pt-44 pb-24 md:pb-36 grid md:grid-cols-12 gap-10 md:gap-6">
         <div className="md:col-span-7 flex flex-col justify-between gap-16">
           <div>
-            <p className="eyebrow text-stone mb-6">About</p>
+            <p className="eyebrow text-stone mb-6">B.Des Fashion Design · Pearl Academy</p>
             <SplitReveal
               as="h1"
-              text={["Made by hand,", "thought through", "on screen."]}
+              text={["About"]}
               lineClass={(i) => (i === 1 ? "italic pl-[6vw]" : "")}
               immediate
               className="display text-[clamp(3rem,8vw,8.5rem)]"
@@ -46,7 +46,7 @@ export function About() {
       </section>
 
       <section className="gutter pb-28 md:pb-40 grid md:grid-cols-12 gap-10">
-        <p className="md:col-span-3 eyebrow text-stone">(Education)</p>
+        <p className="md:col-span-3 eyebrow text-stone">Education</p>
         <ul className="md:col-span-9">
           {about.cv.map((row) => (
             <li key={row.title}>
@@ -64,8 +64,8 @@ export function About() {
 
       <section className="bg-bone text-ink gutter py-28 md:py-40">
         <div className="grid md:grid-cols-12 gap-10 mb-16">
-          <p className="md:col-span-3 eyebrow text-stone">(Capabilities)</p>
-          <SplitReveal as="h2" text={["What I bring", "to a studio."]} lineClass={(i) => (i ? "italic text-clay" : "")} className="md:col-span-9 display text-[clamp(2.5rem,6vw,6rem)]" />
+          <p className="md:col-span-3 eyebrow text-stone">Capabilities</p>
+          <SplitReveal as="h2" text={["Skills"]} className="md:col-span-9 display text-[clamp(2.5rem,6vw,6rem)]" />
         </div>
         <div className="grid md:grid-cols-12 gap-12">
           {Object.entries(about.skills).map(([group, items], gi) => (

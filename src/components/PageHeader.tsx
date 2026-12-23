@@ -1,23 +1,17 @@
 import type { ReactNode } from "react";
 import { FadeUp, SplitReveal } from "../motion/Reveal";
 
-/** Shared page opening: a glowing tag, a split-reveal headline and a short intro. */
-export function PageHeader({ tag, lines, italicLine = 1, intro, children }: { tag: string; lines: string[]; italicLine?: number; intro?: string; children?: ReactNode }) {
+/** Shared page opening: small label, a clean title and a short intro. */
+export function PageHeader({ tag, lines, intro, children }: { tag?: string; lines: string[]; italicLine?: number; intro?: string; children?: ReactNode }) {
   return (
-    <header className="gutter pt-36 md:pt-44 pb-16 md:pb-28 grid md:grid-cols-12 gap-8">
+    <header className="gutter pt-36 md:pt-44 pb-14 md:pb-24 grid md:grid-cols-12 gap-8 items-end">
       <div className="md:col-span-8">
-        <p className="tag text-bone/70 mb-8">{tag}</p>
-        <SplitReveal
-          as="h1"
-          text={lines}
-          immediate
-          lineClass={(i) => (i === italicLine ? "italic text-clay" : "")}
-          className="display text-[clamp(3.5rem,10.5vw,10.5rem)]"
-        />
+        {tag && <p className="eyebrow text-stone mb-6">{tag}</p>}
+        <SplitReveal as="h1" text={lines} immediate className="display text-[clamp(3rem,8vw,8rem)]" />
       </div>
       {(intro || children) && (
-        <FadeUp className="md:col-span-4 self-end flex flex-col gap-6">
-          {intro && <p data-fade className="text-lg leading-relaxed text-bone/75">{intro}</p>}
+        <FadeUp className="md:col-span-4 flex flex-col gap-6">
+          {intro && <p data-fade className="leading-relaxed text-bone/70">{intro}</p>}
           {children}
         </FadeUp>
       )}

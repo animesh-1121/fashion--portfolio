@@ -32,10 +32,10 @@ export function Contact() {
 
   return (
     <section className="gutter pt-36 md:pt-44 pb-28 md:pb-36">
-      <p className="eyebrow text-stone mb-6">Contact</p>
+      <p className="eyebrow text-stone mb-6">Internships · Collaborations</p>
       <SplitReveal
         as="h1"
-        text={["Let's", "talk."]}
+        text={["Contact"]}
         lineClass={(i) => (i ? "italic text-clay pl-[12vw]" : "")}
         immediate
         className="display text-[clamp(4.5rem,17vw,17rem)]"

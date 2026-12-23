@@ -32,7 +32,7 @@ export function Illustration() {
     <>
       <PageHeader
         tag="Fashion illustration"
-        lines={["Drawn", "by hand."]}
+        lines={["Illustration"]}
         intro="Croquis, line-ups and studies. Drawing is where every collection starts, before a single pin goes into cloth."
       />
       <section className="gutter pb-28 md:pb-40">

@@ -1,9 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { SmoothScroll } from "./motion/SmoothScroll";
 import { Preloader } from "./motion/Preloader";
-import { Cursor } from "./motion/Cursor";
 import { TransitionProvider } from "./motion/Transition";
-import { SoundProvider } from "./motion/Sound";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
@@ -45,7 +43,6 @@ function Page() {
 export default function App() {
   return (
     <BrowserRouter>
-      <SoundProvider>
       <SmoothScroll />
       <Preloader />
       <TransitionProvider>
@@ -57,10 +54,7 @@ export default function App() {
           <Page />
           <Footer />
         </div>
-        <Cursor />
       </TransitionProvider>
-      <div className="grain" aria-hidden />
-      </SoundProvider>
     </BrowserRouter>
   );
 }

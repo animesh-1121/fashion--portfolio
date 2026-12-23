@@ -17,11 +17,11 @@ export function Digital() {
 
   return (
     <>
-      <PageHeader tag="Digital fashion & CAD" lines={["Screen", "to stitch."]} intro={digital.intro} />
+      <PageHeader tag="Digital fashion & CAD" lines={["Digital"]} intro={digital.intro} />
 
       {/* Render vs real garment */}
       <section className="gutter pb-24 md:pb-36">
-        <h2 className="display text-[clamp(2rem,4vw,3.5rem)] mb-10">3D render <span className="italic">vs</span> real garment</h2>
+        <h2 className="display text-[clamp(2rem,4vw,3.5rem)] mb-10">3D render vs. sample</h2>
         <div className="grid md:grid-cols-2 gap-10">
           {digital.renders.map((r) => (
             <figure key={r.title}>
@@ -38,7 +38,7 @@ export function Digital() {
       {/* Flats on a light "paper" band, as they'd appear in a tech pack */}
       <section className="bg-paper text-bone gutter py-24 md:py-36">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-          <SplitReveal as="h2" text={["Flats, specs", "& boards."]} lineClass={(i) => (i ? "italic" : "")} className="display text-[clamp(2.5rem,6vw,6rem)]" />
+          <SplitReveal as="h2" text={["Flats & boards"]} className="display text-[clamp(2.5rem,6vw,6rem)]" />
           <p className="max-w-sm text-bone/70">Technical flats and pattern layouts drawn for production, plus the boards used to present each collection.</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
@@ -82,8 +82,8 @@ function Tools() {
   return (
     <section ref={ref} className="gutter py-24 md:py-36 grid md:grid-cols-12 gap-10">
       <div className="md:col-span-4">
-        <p className="tag text-bone/70 mb-6">Software</p>
-        <h2 className="display text-[clamp(2.25rem,4.5vw,4.5rem)]">The <span className="italic">toolkit</span></h2>
+        <p className="eyebrow text-stone mb-6">Software</p>
+        <h2 className="display text-[clamp(2.25rem,4.5vw,4.5rem)]">Toolkit</h2>
       </div>
       <FadeUp className="md:col-span-7 md:col-start-6 flex flex-col gap-7">
         {digital.tools.map((t) => (

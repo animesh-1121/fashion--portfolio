@@ -15,7 +15,7 @@ export function Industry() {
     <>
       <PageHeader
         tag="Industry & live projects"
-        lines={["Out in", "the world."]}
+        lines={["Industry &", "Live Projects"]}
         intro="Internships, briefs set by real brands, competitions and craft collaborations: where the studio work meets the industry."
       >
         <div data-fade className="flex flex-wrap gap-2">
@@ -72,7 +72,7 @@ function Row({ p, i, open, onToggle }: { p: (typeof industryProjects)[number]; i
         <span className="col-span-12 md:col-span-2">
           <span className="glass rounded-full px-3 py-1.5 eyebrow">{p.kind}</span>
         </span>
-        <span className={`col-span-10 md:col-span-6 display text-[clamp(1.8rem,3.6vw,3.4rem)] transition-all duration-500 ${open ? "font-serif italic text-clay" : "group-hover:translate-x-3"}`}>
+        <span className={`col-span-10 md:col-span-6 display text-[clamp(1.8rem,3.6vw,3.4rem)] transition-all duration-500 ${open ? "text-clay" : "group-hover:translate-x-2"}`}>
           {p.title}
         </span>
         <span className="hidden md:block col-span-3 text-bone/60">{p.org}</span>
