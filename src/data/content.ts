@@ -224,7 +224,7 @@ export const selectedPress = ["Graduate Preview 2026", "Craft Council Student Pr
 export const disciplines = [
   { to: "/illustration", n: "01", title: "Illustration", text: "Croquis, line-ups and fashion drawing by hand.", cover: img.illus2 },
   { to: "/draping", n: "02", title: "Draping & Construction", text: "Toiles, fittings and the garments that came out of them.", cover: img.drape1Toile },
-  { to: "/digital", n: "03", title: "Digital", text: "CLO 3D, technical flats and presentation boards.", cover: img.digital1Render },
+  { to: "/digital", n: "03", title: "Digital", text: "CLO 3D, technical flats and presentation boards.", cover: img.digital2Render },
   { to: "/industry", n: "04", title: "Industry", text: "Internships, live briefs, competitions and collaborations.", cover: img.industry1a },
 ];
 
