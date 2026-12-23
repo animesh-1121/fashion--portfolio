@@ -41,7 +41,7 @@ export function Footer() {
               <TLink
                 to="/contact"
                 data-cursor="Say hi"
-                className="group relative w-40 h-40 md:w-48 md:h-48 rounded-full bg-clay text-paper flex items-center justify-center overflow-hidden"
+                className="group relative w-40 h-40 md:w-48 md:h-48 rounded-full bg-bone text-paper flex items-center justify-center overflow-hidden"
               >
                 <span className="absolute inset-0 bg-bone scale-0 rounded-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-100" />
                 <span className="relative eyebrow group-hover:text-ink transition-colors duration-500">Get in touch</span>

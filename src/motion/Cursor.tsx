@@ -44,7 +44,7 @@ export function Cursor() {
       if (next !== currentRef.current) {
         currentRef.current = next;
         setLabel(next);
-        gsap.to(r, { width: next ? 96 : 36, height: next ? 96 : 36, backgroundColor: next ? "#9a5a34" : "rgba(0,0,0,0)", borderColor: next ? "#9a5a34" : "#8d7b67", duration: 0.5, ease: "expo.out" });
+        gsap.to(r, { width: next ? 96 : 36, height: next ? 96 : 36, backgroundColor: next ? "#111111" : "rgba(0,0,0,0)", borderColor: next ? "#111111" : "#7a766f", duration: 0.5, ease: "expo.out" });
         gsap.to(d, { scale: next ? 0 : 1, duration: 0.3 });
       }
       if (!next && link !== hoverLink) {
@@ -75,7 +75,7 @@ export function Cursor() {
     if (!enabled) return;
     currentRef.current = "";
     setLabel("");
-    gsap.to(ring.current, { width: 36, height: 36, backgroundColor: "rgba(0,0,0,0)", borderColor: "#8d7b67", duration: 0.3 });
+    gsap.to(ring.current, { width: 36, height: 36, backgroundColor: "rgba(0,0,0,0)", borderColor: "#7a766f", duration: 0.3 });
     gsap.to(dot.current, { scale: 1, duration: 0.3 });
   }, [pathname, enabled]);
 
